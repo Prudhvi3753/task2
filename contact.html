@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>  
+  <style>
+    body{
+      font-family: 'Times New Roman', Times, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin-right: 5px;
+      
+    }
+    .container{
+      background-color: bisque;
+      width: 350px;
+      height: 350px;
+      padding: 20px 30px;
+      border-radius: 10px;
+    }
+    h1{
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    form{
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .inputs label{
+      display: inline-block;
+      width: 100px;
+      text-align: right;
+      margin-right: 10px;
+    }
+    .inputs input,.inputs textarea{
+      display: inline-block;
+      width: 200px;
+      margin-bottom: 15px;
+    }
+    button {
+      display: flex;
+      justify-content: center;
+      background-color: #4CAF50; 
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { 
+      background-color: #45a049;
+    }
+    @media (max-width: 480px) {
+      .container {
+        padding: 15px 20px;
+      }
+
+      h1 {
+        font-size: 1.3rem;
+      }
+
+      .inputs input,
+      .inputs textarea {
+        font-size: 0.95rem;
+      }
+
+      button {
+        font-size: 0.95rem;
+        padding: 10px;
+      }
+    } 
+    .todo-container{
+      background-color: bisque;
+      width: 350px;
+      height: 350px;
+      padding: 20px 30px;
+      border-radius: 10px;
+      margin-left: 30px;
+    }
+    input{
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Me</h1>
+        <form id="contactForm">
+            <div class="inputs">
+            <label for="name">Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="phone">Mobile Number:</label>
+            <input type="tel" id="phone" maxlength="10" placeholder="Enter your Contact number" required>
+
+            <label for="message">Message:</label>
+            <textarea rows="4" id="message" placeholder="Type your message..." required></textarea>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+  <div class="todo-container">
+    <h1>To-Do List</h1>
+    <input type="text" id="taskInput" placeholder="Add a task">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+  </div>
+    <script>
+  const form = document.getElementById('contactForm');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault(); 
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+    if(name === '') {
+      alert('Please enter your name');
+      return;
+    }
+    if(email === '' || !emailPattern.test(email)) {
+      alert('Please enter a valid email');
+      return;
+    }
+    if(phone === '' || !/^\d{10}$/.test(phone)) {
+      alert('Please enter a valid 10-digit phone number');
+      return;
+    }
+    if(message === '') {
+      alert('Please enter your message');
+      return;
+    }
+
+    alert('Form submitted successfully!');
+    form.reset(); 
+  });
+
+  function addTask() {
+      const input = document.getElementById('taskInput');
+      const task = input.value.trim();
+      if(task === '') {
+        alert('Please enter a task!');
+        return;
+      }
+
+      const ul = document.getElementById('taskList');
+      const li = document.createElement('li');
+
+      li.textContent = task;
+
+      
+      const delBtn = document.createElement('button');
+      delBtn.textContent = 'Delete';
+      delBtn.onclick = function() {
+        ul.removeChild(li);
+      }
+
+      li.appendChild(delBtn);
+      ul.appendChild(li);
+
+      input.value = ''; 
+    }
+
+</script>
+
+</body>
+</html>
